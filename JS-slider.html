@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="sliderstyles.css">
+</head>
+
+<body>
+    <div class="grid-container">
+        <div class="item1">
+            <h2>How often do you use the following?</h2>
+            <p>Click on each box and tell us your&nbsp;usage.</p><br/>
+        </div>
+        <div class="divbox">
+            <header>Social</header>
+                <div class="slidecontainer">
+                    <input type="range" id="socialusage" min="1" max="100" value="0">
+                    <section>Value: <span id="demo1"></span></section>
+                </div>
+        </div>
+
+        <div class="divbox">
+            <header>Apps</header>
+            <div class="slidecontainer">
+                <input type="range" id="appsusage" min="1" max="100" value="0">
+                <section>Value: <span id="demo2"></span></section>
+            </div>
+        </div>
+
+        <div class="divbox">
+            <header>Video</header>
+            <div class="slidecontainer">
+                <input type="range" id="videousage" min="1" max="100" value="0">
+                <section>Value: <span id="demo3"></span></section>
+            </div>
+        </div>
+
+        <div class="divbox">
+            <header>Music</header>
+            <div class="slidecontainer">
+                <input type="range" id="musicusage" min="1" max="100" value="0">
+                <section>Value: <span id="demo4"></span></section>
+            </div>
+        </div>
+           
+        <div id="suggestedplan" class="item1">
+            <p><button type="button" onclick="calculatePlan()">Calculate My Plan!</button></p>
+            <p id="plan"></p>
+            <p id="test"></p>
+        </div><br>
+    </div>
+    
+    <script>
+        var slider1 = document.getElementById("socialusage");
+        var output1 = document.getElementById("demo1");
+        output1.innerHTML = slider1.value; // display the default slider value
+        
+        //update the current slider value whenever you move the slider handle
+        slider1.oninput = function() {
+          output1.innerHTML = this.value;
+          //store the value into a global variable
+          }
+        
+        var slider2 = document.getElementById("appsusage");
+        var output2 = document.getElementById("demo2");
+        output2.innerHTML = slider2.value; 
+        slider2.oninput = function() {
+          output2.innerHTML = this.value;
+          }
+        
+        var slider3 = document.getElementById("videousage");
+        var output3 = document.getElementById("demo3");
+        output3.innerHTML = slider3.value; 
+        slider3.oninput = function() {
+          output3.innerHTML = this.value;
+          }
+        
+        var slider4 = document.getElementById("musicusage");
+        var output4 = document.getElementById("demo4");
+        output4.innerHTML = slider4.value; 
+        slider4.oninput = function() {
+          output4.innerHTML = this.value; 
+        }
+        //suggest best possible plan based on the overall usage
+        function calculatePlan(){
+            var overallusage = Math.round(((output1.innerHTML*1)+(output2.innerHTML*1)+(output3.innerHTML*1)+(output4.innerHTML*1))/4);
+            if(overallusage>70){
+                
+                document.getElementById("plan").innerHTML = "Your average usage is: " + overallusage + " MB, so '£30 per month plan' is perfect for you.";
+            }
+            else{
+                document.getElementById("plan").innerHTML = "Your average usage is: " + overallusage + " MB, so '£6 per month plan' is perfect for you.";
+            }
+        }
+        </script>
+</body>
+</html>
