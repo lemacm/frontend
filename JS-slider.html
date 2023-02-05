@@ -88,6 +88,10 @@
                 
                 document.getElementById("plan").innerHTML = "Your average usage is: " + overallusage + " MB, so '£30 per month plan' is perfect for you.";
             }
+            if(overallusage>40){
+                
+                document.getElementById("plan").innerHTML = "Your average usage is: " + overallusage + " MB, so '£15 per month plan' is perfect for you.";
+            }
             else{
                 document.getElementById("plan").innerHTML = "Your average usage is: " + overallusage + " MB, so '£6 per month plan' is perfect for you.";
             }
